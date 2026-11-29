@@ -117,14 +117,22 @@ export const Navbar: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => goTo('request-demo')}
-                  className="text-sm font-medium text-gray-300 hover:text-white px-3 py-2 rounded-lg hover:bg-white/5 transition flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 text-xs font-bold rounded-full bg-gradient-to-r from-[#FF5B14] to-[#FF782D] text-white shadow-lg shadow-[#FF5B14]/25 hover:scale-105 hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
                 >
-                  <Gamepad2 className="w-4 h-4 text-[#FF782D]" />
+                  <Gamepad2 className="w-4 h-4" />
                   <span>Request Demo</span>
                 </button>
               </div>
 
-              <div className="flex lg:hidden items-center">
+              <div className="flex lg:hidden items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => goTo('request-demo')}
+                  className="sm:hidden px-3 py-1.5 rounded-full bg-gradient-to-r from-[#FF5B14] to-[#FF782D] text-white text-xs font-bold flex items-center gap-1 shadow-md shadow-[#FF5B14]/25 cursor-pointer"
+                >
+                  <Gamepad2 className="w-3.5 h-3.5" />
+                  <span>Demo</span>
+                </button>
                 <MobileActions />
               </div>
             </div>
@@ -149,18 +157,36 @@ export const Navbar: React.FC = () => {
             >
               <img src={orengLogo} alt="Oreng" className="h-9 w-auto max-w-[120px] object-contain" />
             </button>
-            <MobileActions />
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => goTo('request-demo')}
+                className="px-3 py-1.5 rounded-full bg-gradient-to-r from-[#FF5B14] to-[#FF782D] text-white text-xs font-bold flex items-center gap-1 shadow-md shadow-[#FF5B14]/25 cursor-pointer"
+              >
+                <Gamepad2 className="w-3.5 h-3.5" />
+                <span>Demo</span>
+              </button>
+              <MobileActions />
+            </div>
           </div>
         </div>
       </header>
 
-      {/* Desktop sticky nav pills */}
+      {/* Desktop sticky nav pills + Request Demo (Always Visible on Scroll) */}
       <div
-        className={`hidden lg:flex fixed top-3 left-0 right-0 z-50 justify-center px-3 transition-all duration-300 ${
-          isScrolled ? 'opacity-100 translate-y-0' : 'opacity-0 -translate-y-2 pointer-events-none'
+        className={`hidden lg:flex fixed top-3 left-0 right-0 z-50 justify-center items-center gap-3 px-3 transition-all duration-300 ${
+          isScrolled ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
         }`}
       >
         <NavLinks compact />
+        <button
+          type="button"
+          onClick={() => goTo('request-demo')}
+          className="shrink-0 px-4 py-2 text-xs font-bold rounded-full bg-gradient-to-r from-[#FF5B14] to-[#FF782D] text-white shadow-lg shadow-[#FF5B14]/30 hover:scale-105 hover:brightness-110 active:scale-95 transition-all flex items-center gap-1.5 cursor-pointer"
+        >
+          <Gamepad2 className="w-3.5 h-3.5" />
+          <span>Request Demo</span>
+        </button>
       </div>
 
       {mobileMenuOpen && (
