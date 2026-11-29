@@ -16,7 +16,7 @@ export const WhatsAppButton: React.FC = () => {
   const handleWhatsAppClick = () => {
     trackEvent('WhatsApp Click', { source: 'Floating Button' });
     const encoded = encodeURIComponent(defaultMessage);
-    window.open(`https://wa.me/919820199999?text=${encoded}`, '_blank');
+    window.open(`https://wa.me/918600555316?text=${encoded}`, '_blank');
   };
 
   return (

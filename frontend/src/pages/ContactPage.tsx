@@ -326,7 +326,7 @@ export const ContactPage: React.FC = () => {
                     <Phone className="w-4 h-4 text-emerald-400" />
                     <div>
                       <span className="text-gray-400 block text-[10px]">WhatsApp Direct Desk</span>
-                      <span className="text-white font-mono">+91 98201 99999</span>
+                      <span className="text-white font-mono">+91 86005 55316</span>
                     </div>
                   </div>
 

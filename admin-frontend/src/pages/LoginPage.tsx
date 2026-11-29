@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { adminApi, isLoggedIn } from '../lib/adminApi';
+import { adminApi } from '../lib/adminApi';
 import { Lock, Flame } from 'lucide-react';
 
 interface Props { onLogin: () => void; }

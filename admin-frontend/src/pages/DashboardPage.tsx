@@ -31,7 +31,7 @@ type CaseStudy = {
 type BlogPost = {
   id: string; title: string; slug: string; excerpt: string; category: string;
   author?: { name: string; role: string }; tags?: string[]; coverImage?: string;
-  published?: boolean;
+  published?: boolean; content?: string[] | string;
 };
 
 type Stats = {
