@@ -6,7 +6,7 @@ interface Props { onLogin: () => void; }
 
 export const LoginPage: React.FC<Props> = ({ onLogin }) => {
   const [email, setEmail] = useState('admin@oreng.com');
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState('changeme123');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
