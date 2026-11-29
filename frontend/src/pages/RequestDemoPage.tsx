@@ -20,7 +20,7 @@ export const RequestDemoPage: React.FC = () => {
     phone: '',
     country: '',
     companyWebsite: '',
-    gameSlug: 'ludo',
+    gameSlug: '',
     preferredDate: '',
     message: ''
   });
@@ -34,8 +34,15 @@ export const RequestDemoPage: React.FC = () => {
     setIsSubmitting(true);
     setSubmitError('');
 
-    const selectedGame = games.find((g) => g.slug === formData.gameSlug);
-    const gameTitle = selectedGame ? selectedGame.title : 'General Game Suite';
+    const matchedGame = games.find(
+      (g) =>
+        g.slug.toLowerCase() === formData.gameSlug.trim().toLowerCase() ||
+        g.title.toLowerCase() === formData.gameSlug.trim().toLowerCase()
+    );
+    const gameTitle = matchedGame ? matchedGame.title : (formData.gameSlug.trim() || 'Custom Game');
+    const gameSlug = matchedGame
+      ? matchedGame.slug
+      : formData.gameSlug.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-') || 'custom-game';
 
     try {
       await addDemoRequest({
@@ -45,7 +52,7 @@ export const RequestDemoPage: React.FC = () => {
         phone: formData.phone,
         country: formData.country,
         companyWebsite: formData.companyWebsite,
-        gameSlug: formData.gameSlug,
+        gameSlug,
         gameTitle,
         preferredDate: formData.preferredDate,
         message: formData.message,
@@ -100,7 +107,7 @@ export const RequestDemoPage: React.FC = () => {
                   </p>
                   <div className="p-4 bg-white/5 rounded-xl border border-white/5 max-w-md mx-auto text-left text-xs font-mono text-gray-400 space-y-1">
                     <p>Company: <span className="text-white">{formData.companyName}</span></p>
-                    <p>Game Demo: <span className="text-[#FF782D]">{games.find(g => g.slug === formData.gameSlug)?.title}</span></p>
+                    <p>Game Demo: <span className="text-[#FF782D]">{formData.gameSlug || 'Custom Game Engine'}</span></p>
                     <p>Target Date: <span className="text-emerald-400">{formData.preferredDate || 'Earliest Available'}</span></p>
                   </div>
                   <button
@@ -208,18 +215,54 @@ export const RequestDemoPage: React.FC = () => {
 
                     {/* Game Interested In */}
                     <div className="sm:col-span-2">
-                      <label className="block text-xs font-mono text-gray-300 mb-1.5">Game Interested In *</label>
-                      <select
+                      <div className="flex items-center justify-between mb-1.5">
+                        <label className="block text-xs font-mono text-gray-300">
+                          Game Interested In *
+                        </label>
+                        <span className="text-[11px] text-gray-400">
+                          Type any game name or select below
+                        </span>
+                      </div>
+                      <input
+                        type="text"
+                        required
+                        list="page-games-suggestions"
+                        placeholder="Type game name (e.g. Ludo 3D, Poker, Teen Patti, Crash, Rummy...)"
                         value={formData.gameSlug}
                         onChange={(e) => setFormData({ ...formData, gameSlug: e.target.value })}
-                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-sm text-white focus:outline-none focus:border-[#FF5B14]"
-                      >
+                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5B14] transition"
+                      />
+                      <datalist id="page-games-suggestions">
                         {games.map((g) => (
-                          <option key={g.id} value={g.slug}>
-                            {g.title} ({g.category})
+                          <option key={g.id} value={g.title}>
+                            {g.category}
                           </option>
                         ))}
-                      </select>
+                        <option value="Custom Multiplayer Engine" />
+                        <option value="Cards & Rummy Engine" />
+                        <option value="Roulette & Casino Games" />
+                        <option value="Crash & Instant Win Engine" />
+                        <option value="Fantasy Sports Platform" />
+                      </datalist>
+
+                      {/* Quick popular tags */}
+                      <div className="flex flex-wrap items-center gap-1.5 mt-2.5">
+                        <span className="text-[10px] text-gray-500 font-mono mr-1">Suggestions:</span>
+                        {['Ludo 3D', 'Cards & Rummy', 'Roulette Engine', 'Crash Game', 'Teen Patti', 'Custom Engine'].map((tag) => (
+                          <button
+                            key={tag}
+                            type="button"
+                            onClick={() => setFormData({ ...formData, gameSlug: tag })}
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition cursor-pointer ${
+                              formData.gameSlug === tag
+                                ? 'bg-[#FF5B14]/20 border border-[#FF5B14] text-[#FF782D]'
+                                : 'bg-white/5 hover:bg-white/10 border border-white/5 text-gray-400 hover:text-white'
+                            }`}
+                          >
+                            {tag}
+                          </button>
+                        ))}
+                      </div>
                     </div>
 
                     {/* Preferred Date */}
