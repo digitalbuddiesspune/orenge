@@ -380,18 +380,6 @@ export const AdminDashboardPage: React.FC = () => {
     }
   };
 
-  const handleDeleteLead = async (id: string) => {
-    if (!confirm('Delete this lead permanently?')) return;
-    try {
-      await adminApi.deleteLead(id);
-      setLeads((prev) => prev.filter((l) => l.id !== id));
-      if (selectedLead?.id === id) setSelectedLead(null);
-      const statsData = (await adminApi.getStats()) as DashboardStats;
-      setStats(statsData);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to delete lead');
-    }
-  };
 
   const handleAddGame = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -1197,14 +1185,6 @@ export const AdminDashboardPage: React.FC = () => {
                                     <Eye className="w-3.5 h-3.5" />
                                     <span>View</span>
                                   </button>
-                                  <button
-                                    type="button"
-                                    onClick={() => void handleDeleteLead(lead.id)}
-                                    title="Delete Lead"
-                                    className="p-1.5 bg-red-500/10 hover:bg-red-500/20 rounded-lg text-red-400 transition cursor-pointer"
-                                  >
-                                    <Trash2 className="w-3.5 h-3.5" />
-                                  </button>
                                 </td>
                               </tr>
                             ))}
@@ -1946,16 +1926,7 @@ export const AdminDashboardPage: React.FC = () => {
             </div>
 
             {/* Modal Footer */}
-            <div className="p-3.5 sm:p-5 border-t border-white/10 bg-[#0E111B] shrink-0 flex items-center justify-between gap-3">
-              <button
-                type="button"
-                onClick={() => void handleDeleteLead(selectedLead.id)}
-                className="px-3 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 text-red-400 text-xs font-semibold flex items-center gap-1.5 sm:gap-2 transition cursor-pointer"
-              >
-                <Trash2 className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
-                <span>Delete Lead</span>
-              </button>
-
+            <div className="p-3.5 sm:p-5 border-t border-white/10 bg-[#0E111B] shrink-0 flex items-center justify-end gap-3">
               <button
                 type="button"
                 onClick={() => setSelectedLead(null)}

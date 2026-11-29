@@ -3,7 +3,7 @@ import { adminApi } from '../lib/adminApi';
 import type { LeadStatus } from '../lib/adminApi';
 import {
   LogOut, RefreshCw, Download, Users, Calendar, Gamepad2,
-  Briefcase, BookOpen, Search, Plus, Trash2, Eye, X, ShieldCheck,
+  Briefcase, BookOpen, Search, Plus, Eye, X, ShieldCheck,
 } from 'lucide-react';
 
 /* ─── Types ─── */
@@ -432,11 +432,9 @@ export const DashboardPage: React.FC<{ onLogout: () => void }> = ({ onLogout }) 
                                   {LEAD_STATUSES.map(s => <option key={s} value={s}>{s}</option>)}
                                 </select>
                               </td>
-                              <td className="p-3.5 text-right space-x-2">
+                              <td className="p-3.5 text-right">
                                 <button onClick={() => { setSelectedLead(lead); setLeadNotes(lead.notes ?? ''); }}
                                   className="p-1.5 bg-white/5 hover:bg-white/10 rounded-lg text-gray-300 cursor-pointer"><Eye className="w-3.5 h-3.5" /></button>
-                                <button onClick={() => void adminApi.deleteLead(lead.id).then(() => setLeads(prev => prev.filter(l => l.id !== lead.id)))}
-                                  className="p-1.5 bg-red-500/10 hover:bg-red-500/20 rounded-lg text-red-400 cursor-pointer"><Trash2 className="w-3.5 h-3.5" /></button>
                               </td>
                             </tr>
                           ))}
