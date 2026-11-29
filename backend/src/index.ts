@@ -36,6 +36,10 @@ async function main() {
     'http://127.0.0.1:5173',
     'http://localhost:5174',
     'http://127.0.0.1:5174',
+    'https://oreng-admin.onrender.com',
+    'https://oreng.in',
+    'https://www.oreng.in',
+    'https://api.oreng.in',
   ];
 
   app.use(
@@ -44,7 +48,9 @@ async function main() {
         if (!origin) return callback(null, true);
         if (
           allowedOrigins.includes(origin) ||
-          /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+          /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ||
+          /^https:\/\/[a-zA-Z0-9-]+\.onrender\.com$/.test(origin) ||
+          /^https:\/\/(.*\.)?oreng\.in$/.test(origin)
         ) {
           return callback(null, true);
         }

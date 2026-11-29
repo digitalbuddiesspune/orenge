@@ -7,6 +7,7 @@ import { WhyOreng } from '../components/home/WhyOreng';
 import { InteractiveArchitecture } from '../components/home/InteractiveArchitecture';
 import { TargetIndustries } from '../components/home/TargetIndustries';
 import { TrustCapabilityStrip } from '../components/home/TrustCapabilityStrip';
+import { HomeDemoSection } from '../components/home/HomeDemoSection';
 import { BgAccentImage, HOME_BG_IMAGES } from '../components/home/SectionBgImage';
 import { HomeInterconnect } from '../components/home/HomeInterconnect';
 import { useAppState } from '../contexts/AppStateContext';
@@ -108,8 +109,12 @@ export const HomePage: React.FC = () => {
           <TargetIndustries />
         </div>
 
-        <div className="pb-20 relative z-10" data-home-section="trust">
+        <div className="pb-10 relative z-10" data-home-section="trust">
           <TrustCapabilityStrip />
+        </div>
+
+        <div className="pb-24 relative z-10" data-home-section="demo">
+          <HomeDemoSection />
         </div>
       </div>
     </>
