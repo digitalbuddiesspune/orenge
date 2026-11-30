@@ -2,7 +2,7 @@ import { z } from 'zod';
 export declare const contactLeadSchema: z.ZodObject<{
     fullName: z.ZodString;
     businessEmail: z.ZodString;
-    phone: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    phone: z.ZodEffects<z.ZodDefault<z.ZodOptional<z.ZodString>>, string, string | undefined>;
     companyName: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     companyWebsite: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     country: z.ZodDefault<z.ZodOptional<z.ZodString>>;
@@ -42,7 +42,7 @@ export declare const contactLeadSchema: z.ZodObject<{
 export declare const demoLeadSchema: z.ZodObject<{
     fullName: z.ZodString;
     businessEmail: z.ZodString;
-    phone: z.ZodDefault<z.ZodOptional<z.ZodString>>;
+    phone: z.ZodEffects<z.ZodDefault<z.ZodOptional<z.ZodString>>, string, string | undefined>;
     companyName: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     companyWebsite: z.ZodDefault<z.ZodOptional<z.ZodString>>;
     country: z.ZodDefault<z.ZodOptional<z.ZodString>>;

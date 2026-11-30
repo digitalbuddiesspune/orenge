@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useAppState } from '../../contexts/AppStateContext';
+import { PhoneInputWithCountry } from './PhoneInputWithCountry';
 import { X, CheckCircle2, Send, Sparkles, Phone, Mail, User, Building, MessageSquare } from 'lucide-react';
 
 export const ConsultationModal: React.FC = () => {
@@ -126,13 +127,11 @@ export const ConsultationModal: React.FC = () => {
                     <Phone className="w-3.5 h-3.5 text-[#FF782D]" />
                     Phone / WhatsApp <span className="text-[#FF5B14]">*</span>
                   </label>
-                  <input
-                    type="tel"
-                    required
-                    placeholder="+91 98765 43210"
+                  <PhoneInputWithCountry
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-3.5 py-2.5 bg-black/40 border border-white/10 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5B14] transition"
+                    onChange={(phone) => setFormData({ ...formData, phone })}
+                    required
+                    compact
                   />
                 </div>
               </div>

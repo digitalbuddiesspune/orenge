@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { SeoMeta } from '../components/common/SeoMeta';
+import { PhoneInputWithCountry } from '../components/common/PhoneInputWithCountry';
 import { useAppState } from '../contexts/AppStateContext';
 import { 
   Mail, 
@@ -152,12 +153,9 @@ export const ContactPage: React.FC = () => {
                     {/* Phone / WhatsApp */}
                     <div>
                       <label className="block text-xs font-mono text-gray-300 mb-1.5">Phone / WhatsApp</label>
-                      <input
-                        type="text"
-                        placeholder="+1 (555) 234-5678"
+                      <PhoneInputWithCountry
                         value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-4 py-3 bg-black/40 border border-white/10 rounded-xl text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#FF5B14]"
+                        onChange={(phone) => setFormData({ ...formData, phone })}
                       />
                     </div>
 

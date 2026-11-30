@@ -1,10 +1,26 @@
 import { z } from 'zod';
 import { LEAD_STATUSES } from '../models/Lead.js';
 
+const phoneSchema = z
+  .string()
+  .max(40)
+  .optional()
+  .default('')
+  .refine(
+    (val) => {
+      const trimmed = val.trim();
+      if (!trimmed) return true;
+      const match = trimmed.match(/^\+\d{1,4}\s+(.+)$/);
+      const localDigits = (match ? match[1] : trimmed).replace(/\D/g, '');
+      return localDigits.length === 10;
+    },
+    { message: 'Phone number must be 10 digits' },
+  );
+
 export const contactLeadSchema = z.object({
   fullName: z.string().min(1, 'Name is required').max(120),
   businessEmail: z.string().email('Invalid email address').max(200),
-  phone: z.string().max(40).optional().default(''),
+  phone: phoneSchema,
   companyName: z.string().max(160).optional().default(''),
   companyWebsite: z.string().max(300).optional().default(''),
   country: z.string().max(100).optional().default(''),
@@ -19,7 +35,7 @@ export const contactLeadSchema = z.object({
 export const demoLeadSchema = z.object({
   fullName: z.string().min(1, 'Name is required').max(120),
   businessEmail: z.string().email('Invalid email address').max(200),
-  phone: z.string().max(40).optional().default(''),
+  phone: phoneSchema,
   companyName: z.string().max(160).optional().default(''),
   companyWebsite: z.string().max(300).optional().default(''),
   country: z.string().max(100).optional().default(''),
