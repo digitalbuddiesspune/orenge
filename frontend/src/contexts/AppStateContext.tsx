@@ -339,7 +339,10 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [games, setGames] = useState<Game[]>(() => {
     try {
       const saved = localStorage.getItem('oreng_custom_games');
-      return saved ? JSON.parse(saved) : initialGames;
+      const parsed = saved ? (JSON.parse(saved) as Partial<Game>[]) : null;
+      return Array.isArray(parsed) && parsed.length > 0
+        ? parsed.map((g) => normalizeGame(g))
+        : initialGames;
     } catch {
       return initialGames;
     }

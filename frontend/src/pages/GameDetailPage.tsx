@@ -109,14 +109,14 @@ export const GameDetailPage: React.FC = () => {
                   <img
                     src={game.bannerImage || game.thumbnail || '/assets/ludo_3d_gameplay.jpg'}
                     alt={game.title}
-                    className="w-full aspect-[4/3] object-contain transition-transform duration-500 group-hover:scale-105"
+                    className="w-full h-auto block object-contain transition-transform duration-500 group-hover:scale-105"
                     onError={(e) => {
                       e.currentTarget.onerror = null;
                       e.currentTarget.src = '/assets/ludo_3d_gameplay.jpg';
                     }}
                     loading="lazy"
                   />
-                  <div className="absolute bottom-4 left-4 right-4 bg-black/60 backdrop-blur-md p-3 rounded-xl border border-white/10 flex items-center justify-between text-xs font-mono text-gray-300">
+                  <div className="bg-black/40 border-t border-white/10 p-3 flex items-center justify-between text-xs font-mono text-gray-300">
                     <span className="flex items-center gap-1 text-emerald-400">
                       <Zap className="w-3.5 h-3.5" />
                       <span>{game.syncLatency}</span>

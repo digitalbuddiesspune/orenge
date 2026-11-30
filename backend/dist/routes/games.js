@@ -7,6 +7,7 @@ gamesPublicRouter.get('/live', async (req, res) => {
     try {
         const force = req.query.refresh === 'true';
         const games = await fetchOperationsGames(force);
+        res.setHeader('Cache-Control', 'no-store');
         res.json({ success: true, data: games });
     }
     catch (err) {
@@ -28,6 +29,7 @@ gamesPublicRouter.get('/', async (req, res) => {
             filter.isFeatured = true;
         }
         const games = await Game.find(filter).sort({ sortOrder: 1, createdAt: -1 }).lean();
+        res.setHeader('Cache-Control', 'no-store');
         res.json({
             success: true,
             data: games.map((g) => ({ ...g, id: g._id.toString(), _id: undefined })),
