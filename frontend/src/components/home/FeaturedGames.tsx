@@ -174,11 +174,6 @@ function BentoTile({
         >
           {game.title}
         </h3>
-        {isHero && (
-          <p className="mt-2 text-sm text-neutral-300 leading-relaxed line-clamp-2 max-w-md font-sans">
-            {game.shortDescription}
-          </p>
-        )}
 
         <div
           className={`flex items-center gap-4 transition-all duration-300 ${

@@ -3,7 +3,7 @@ type LeadMailPayload = {
     fullName: string;
     businessEmail: string;
     phone?: string;
-    companyName: string;
+    companyName?: string;
     country: string;
     lookingFor?: string;
     gameTitle?: string;

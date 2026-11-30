@@ -15,15 +15,16 @@ function createTransport() {
 }
 export async function notifySalesOfLead(lead) {
     const to = process.env.SALES_EMAIL || 'sales@oreng.com';
+    const companyLabel = lead.companyName?.trim() || 'Individual';
     const subject = lead.type === 'demo'
-        ? `[Demo] ${lead.fullName} — ${lead.gameTitle || lead.companyName}`
-        : `[Contact] ${lead.fullName} — ${lead.companyName}`;
+        ? `[Demo] ${lead.fullName} — ${lead.gameTitle || companyLabel}`
+        : `[Contact] ${lead.fullName} — ${companyLabel}`;
     const lines = [
         `Type: ${lead.type}`,
         `Name: ${lead.fullName}`,
         `Email: ${lead.businessEmail}`,
         `Phone: ${lead.phone || '—'}`,
-        `Company: ${lead.companyName}`,
+        `Company: ${lead.companyName?.trim() || '—'}`,
         `Country: ${lead.country}`,
         lead.lookingFor ? `Looking for: ${lead.lookingFor}` : '',
         lead.gameTitle ? `Game: ${lead.gameTitle}` : '',

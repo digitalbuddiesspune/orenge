@@ -106,7 +106,7 @@ export const RequestDemoPage: React.FC = () => {
                     We have received your demonstration request. A calendar invitation and temporary sandbox access credentials will be sent to <strong className="text-white">{formData.businessEmail}</strong>.
                   </p>
                   <div className="p-4 bg-white/5 rounded-xl border border-white/5 max-w-md mx-auto text-left text-xs font-mono text-gray-400 space-y-1">
-                    <p>Company: <span className="text-white">{formData.companyName}</span></p>
+                    <p>Company: <span className="text-white">{formData.companyName || 'Not Specified'}</span></p>
                     <p>Game Demo: <span className="text-[#FF782D]">{formData.gameSlug || 'Custom Game Engine'}</span></p>
                     <p>Target Date: <span className="text-emerald-400">{formData.preferredDate || 'Earliest Available'}</span></p>
                   </div>
@@ -152,10 +152,9 @@ export const RequestDemoPage: React.FC = () => {
 
                     {/* Company */}
                     <div>
-                      <label className="block text-xs font-mono text-gray-300 mb-1.5">Company Name *</label>
+                      <label className="block text-xs font-mono text-gray-300 mb-1.5">Company Name <span className="text-gray-500">(Optional)</span></label>
                       <input
                         type="text"
-                        required
                         placeholder="e.g. PlayZen Interactive"
                         value={formData.companyName}
                         onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}

@@ -29,6 +29,9 @@ export interface Game {
   apiIntegrationPoints: string[];
   isFeatured?: boolean;
   status: 'Production Ready' | 'SDK Ready' | 'Custom Engine';
+  externalId?: string;
+  currencies?: string[];
+  devices?: string[];
 }
 
 export interface ServiceItem {

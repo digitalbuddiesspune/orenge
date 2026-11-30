@@ -4,18 +4,20 @@ import { initialGames } from '../data/gamesData';
 import { initialLeadsData } from '../data/initialLeadsData';
 import { caseStudiesData } from '../data/caseStudiesData';
 import { blogPostsData } from '../data/blogData';
-import { api } from '../lib/api';
+import { api, resolveMediaUrl } from '../lib/api';
 import { adminApi, isAdminSessionActive, clearAdminSession } from '../lib/adminApi';
 
 function normalizeGame(raw: Partial<Game> & { id?: string; _id?: string }): Game {
+  const thumbnail = resolveMediaUrl(raw.thumbnail || '');
+  const bannerImage = resolveMediaUrl(raw.bannerImage || raw.thumbnail || '');
   return {
     id: raw.id || String(raw._id || ''),
     slug: raw.slug || '',
     title: raw.title || 'Untitled Game',
     tagline: raw.tagline || '',
     category: (raw.category as Game['category']) || 'Custom Games',
-    thumbnail: raw.thumbnail || '',
-    bannerImage: raw.bannerImage || raw.thumbnail || '',
+    thumbnail,
+    bannerImage,
     shortDescription: raw.shortDescription || '',
     fullOverview: raw.fullOverview || '',
     gameplaySummary: raw.gameplaySummary || '',
@@ -30,6 +32,9 @@ function normalizeGame(raw: Partial<Game> & { id?: string; _id?: string }): Game
     apiIntegrationPoints: raw.apiIntegrationPoints || [],
     isFeatured: Boolean(raw.isFeatured),
     status: (raw.status as Game['status']) || 'Production Ready',
+    externalId: raw.externalId,
+    currencies: Array.isArray(raw.currencies) ? raw.currencies : undefined,
+    devices: Array.isArray(raw.devices) ? raw.devices : undefined,
   };
 }
 
@@ -378,23 +383,41 @@ export const AppStateProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const refreshContent = async () => {
     setContentLoading(true);
     try {
-      const [apiGames, apiCases, apiPosts, apiSettings] = await Promise.all([
-        api.getGames() as Promise<Partial<Game>[]>,
-        api.getCaseStudies() as Promise<Partial<CaseStudy>[]>,
-        api.getBlogPosts() as Promise<Partial<BlogPost>[]>,
+      const [apiLiveGames, apiGames, apiCases, apiPosts, apiSettings] = await Promise.all([
+        api.getLiveGames().catch(() => [] as Partial<Game>[]) as Promise<Partial<Game>[]>,
+        api.getGames().catch(() => [] as Partial<Game>[]) as Promise<Partial<Game>[]>,
+        api.getCaseStudies().catch(() => [] as Partial<CaseStudy>[]) as Promise<Partial<CaseStudy>[]>,
+        api.getBlogPosts().catch(() => [] as Partial<BlogPost>[]) as Promise<Partial<BlogPost>[]>,
         api.getHomeAssets().catch(() => null),
       ]);
 
       if (apiSettings && typeof apiSettings === 'object') {
-        const merged = { ...defaultHomeAssets, ...apiSettings } as HomeAssetsConfig;
+        const resolvedEntries = Object.entries(apiSettings).map(([k, v]) => [
+          k,
+          typeof v === 'string' ? resolveMediaUrl(v) : v,
+        ]);
+        const merged = {
+          ...defaultHomeAssets,
+          ...Object.fromEntries(resolvedEntries),
+        } as HomeAssetsConfig;
         setHomeAssets(merged);
         localStorage.setItem('oreng_home_assets', JSON.stringify(merged));
       }
 
-      if (apiGames && apiGames.length > 0) {
-        const normalized = apiGames.map((g) => normalizeGame(g));
-        setGames(normalized);
-        localStorage.setItem('oreng_custom_games', JSON.stringify(normalized));
+      const normalizedLive = (apiLiveGames || []).map((g) => normalizeGame(g));
+      const normalizedDb = (apiGames || []).map((g) => normalizeGame(g));
+
+      if (normalizedLive.length > 0 || normalizedDb.length > 0) {
+        const seenSlugs = new Set<string>();
+        const mergedGames: Game[] = [];
+        for (const g of [...normalizedLive, ...normalizedDb]) {
+          const key = g.slug || g.id;
+          if (key && seenSlugs.has(key)) continue;
+          if (key) seenSlugs.add(key);
+          mergedGames.push(g);
+        }
+        setGames(mergedGames);
+        localStorage.setItem('oreng_custom_games', JSON.stringify(mergedGames));
         setContentSource('api');
       }
 

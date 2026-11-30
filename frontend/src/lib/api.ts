@@ -3,9 +3,18 @@ type ApiErr = { success: false; message: string; errors?: unknown };
 
 const API_BASE = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/$/, '');
 
+export function resolveMediaUrl(url?: string): string {
+  if (!url) return '';
+  if (url.startsWith('/uploads/') && API_BASE) {
+    return `${API_BASE}${url}`;
+  }
+  return url;
+}
+
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const url = path.startsWith('http') ? path : `${API_BASE}${path}`;
   const res = await fetch(url, {
+    cache: 'no-store',
     headers: {
       'Content-Type': 'application/json',
       ...(init?.headers || {}),
@@ -31,7 +40,7 @@ export type ContactPayload = {
   fullName: string;
   businessEmail: string;
   phone?: string;
-  companyName: string;
+  companyName?: string;
   companyWebsite?: string;
   country: string;
   lookingFor: string;
@@ -46,7 +55,7 @@ export type DemoPayload = {
   fullName: string;
   businessEmail: string;
   phone?: string;
-  companyName: string;
+  companyName?: string;
   companyWebsite?: string;
   country: string;
   gameSlug?: string;
@@ -72,6 +81,8 @@ export const api = {
     const qs = q.toString();
     return request<unknown[]>(`/api/games${qs ? `?${qs}` : ''}`);
   },
+
+  getLiveGames: () => request<unknown[]>('/api/games/live'),
 
   getGame: (slug: string) => request(`/api/games/${encodeURIComponent(slug)}`),
 

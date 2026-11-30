@@ -417,7 +417,7 @@ export const DashboardPage: React.FC<{ onLogout: () => void }> = ({ onLogout }) 
                           {filteredLeads.map(lead => (
                             <tr key={lead.id} className="hover:bg-white/[0.02] transition">
                               <td className="p-3.5">
-                                <strong className="text-white block">{lead.companyName}</strong>
+                                <strong className="text-white block">{lead.companyName || lead.fullName || '—'}</strong>
                                 <span className="text-gray-400">{lead.fullName} · {lead.country}</span>
                                 <span className="text-gray-500 block text-[10px]">{lead.businessEmail}</span>
                               </td>
@@ -556,7 +556,7 @@ export const DashboardPage: React.FC<{ onLogout: () => void }> = ({ onLogout }) 
 
       {/* Lead detail modal */}
       {selectedLead && (
-        <Modal title={selectedLead.companyName} onClose={() => setSelectedLead(null)}>
+        <Modal title={selectedLead.companyName || selectedLead.fullName || 'Lead Details'} onClose={() => setSelectedLead(null)}>
           <div className="grid grid-cols-2 gap-3 text-xs text-gray-300">
             {[['Name', selectedLead.fullName], ['Email', selectedLead.businessEmail], ['Phone', selectedLead.phone??'N/A'], ['Country', selectedLead.country], ['Requirement', selectedLead.lookingFor??selectedLead.gameTitle??'—'], ['Budget / Timeline', `${selectedLead.budget??'—'} · ${selectedLead.timeline??'—'}`]].map(([l,v]) => (
               <div key={l} className="p-3 bg-black/40 rounded-xl">

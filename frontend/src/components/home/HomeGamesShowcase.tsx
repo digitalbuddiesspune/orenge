@@ -55,9 +55,6 @@ export const HomeGamesShowcase: React.FC = () => {
                     {game.multiplayer && ' · Multiplayer'}
                   </p>
                   <h3 className="mt-2 text-2xl font-display font-bold text-white">{game.title}</h3>
-                  <p className="mt-2 text-sm text-neutral-400 leading-relaxed line-clamp-3">
-                    {game.shortDescription}
-                  </p>
                   <div className="mt-5 flex flex-wrap gap-3">
                     <button
                       type="button"

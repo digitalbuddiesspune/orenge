@@ -89,7 +89,7 @@ export const ContactPage: React.FC = () => {
                     Thank you for sharing your project requirements. An Oreng solutions architect has been assigned to your inquiry and will reach out via <strong className="text-white">{formData.businessEmail}</strong> within 24 business hours.
                   </p>
                   <div className="p-4 bg-white/5 rounded-xl border border-white/5 max-w-md mx-auto text-left text-xs text-gray-300 space-y-1">
-                    <p>Company: <span className="text-white">{formData.companyName}</span></p>
+                    <p>Company: <span className="text-white">{formData.companyName || 'Not Specified'}</span></p>
                     <p>Requirement: <span className="text-[#FF782D]">{formData.lookingFor}</span></p>
                     <p>Timeline: <span className="text-white">{formData.timeline}</span></p>
                     <p>Ref ID: <span className="text-cyan-400">ORG-{Date.now().toString().slice(-6)}</span></p>
@@ -163,10 +163,9 @@ export const ContactPage: React.FC = () => {
 
                     {/* Company Name */}
                     <div>
-                      <label className="block text-xs font-mono text-gray-300 mb-1.5">Company Name *</label>
+                      <label className="block text-xs font-mono text-gray-300 mb-1.5">Company Name <span className="text-gray-500">(Optional)</span></label>
                       <input
                         type="text"
-                        required
                         placeholder="e.g. Apex Gaming Global"
                         value={formData.companyName}
                         onChange={(e) => setFormData({ ...formData, companyName: e.target.value })}
